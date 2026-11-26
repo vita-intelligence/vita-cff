@@ -1,22 +1,28 @@
-# Vita CFF — Deprecated (PSP-integrated branch)
+# Vita CFF — Advanced / Future version (do not deploy to production)
 
-> **This repository is not the production version.**
+> **This is not the production version and must not be deployed to the live environment.**
 >
-> The code here is significantly ahead of what currently runs on Azure and is tightly coupled
-> to the **PSP** (Vita's internal production platform) integration and several other systems
-> that are no longer being developed. Deploying this branch to production would break the live app.
+> Deploying this repository will break the production app.
 >
-> **The version that runs in production is [`vita-intelligence/vita-cff-actual`](https://github.com/vita-intelligence/vita-cff-actual).**
+> **The version currently running in production is [`vita-intelligence/vita-cff-actual`](https://github.com/vita-intelligence/vita-cff-actual).**
 > All deployment instructions and handover notes live there.
 
-## What this branch contains
+---
 
-This codebase was the active development branch up until the PSP integration work began. It includes:
+## What this repository is
 
-- Full PSP sync (routing, stages, BOM push, finished-product lifecycle)
-- MRPEasy integration (purchase terms, vendor approval, PO history)
+This is a more advanced version of Vita CFF, built for a future where the platform is fully
+integrated with **PSP** (Vita's internal production platform). It is significantly ahead of
+what currently runs on Azure and is tightly coupled to systems that are not yet — or no longer —
+in operation:
+
+- **PSP** integration (routing, stages, BOM push, finished-product lifecycle, live cost table)
+- **MRPEasy** integration (purchase terms, vendor approval, PO history)
 - Extended proposal pipeline (rejection categories, retry coordination, trial-batch pipeline)
-- Deeper formulation builder features (live cost table, PSP-driven capsule sizing, SPOU derivation)
+- Deeper formulation builder (PSP-driven capsule sizing, SPOU derivation, prior-stage cascade)
 
-None of these integrations exist in the infrastructure that remains after this handover. This
-repository is kept for reference only — do not deploy it.
+None of these integrations are connected to live infrastructure. If this codebase is deployed
+to the current Azure environment, the app will fail.
+
+This repository is kept for reference and for future development if the PSP integration is
+ever resumed.
