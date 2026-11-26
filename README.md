@@ -22,6 +22,21 @@ build a new image → push it to Docker Hub → restart the App Service so Azure
 - [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) (`az`) installed
 - A Docker Hub account (see below)
 
+### Windows note
+
+`deploy.sh` is a Bash script. On Windows you have two options:
+
+**Option A — WSL2 (recommended).** Install [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install)
+with Ubuntu, then install Docker Desktop with the WSL2 backend enabled. Run all commands from
+inside the WSL2 terminal. `az` and `docker` both work inside WSL2 once installed there.
+
+**Option B — Git Bash.** Install [Git for Windows](https://gitforwindows.org/) which ships Git Bash.
+Open Git Bash, make sure Docker Desktop is running, and run `./deploy.sh` from there.
+`az` must also be installed (use the Windows MSI installer from the link above) and will be
+available in Git Bash automatically.
+
+Everything else (`az login`, `docker login`, log tailing) works identically in either environment.
+
 ---
 
 ## First-time setup: transfer Docker Hub images
